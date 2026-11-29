@@ -1,0 +1,105 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-0: #070a11;
+  --bg-1: #0d121e;
+  --panel: #131a27;
+  --panel-2: #1a2334;
+  --line: #2a3448;
+  --text: #d6dfeb;
+  --muted: #8ea0ba;
+  --accent-red: #ff2147;
+  --accent-gold: #f3a60c;
+  --accent-green: #2cd64f;
+  --glow-red: rgba(255, 33, 71, 0.45);
+  --glow-green: rgba(44, 214, 79, 0.45);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 25% -10%, rgba(255, 33, 71, 0.15), transparent 40%),
+    radial-gradient(circle at 80% 0%, rgba(243, 166, 12, 0.12), transparent 45%),
+    linear-gradient(180deg, var(--bg-1) 0%, var(--bg-0) 100%);
+  color: var(--text);
+  font-family: 'Rajdhani', 'Segoe UI', sans-serif;
+  overflow-x: hidden;
+  touch-action: pan-y;
+  overscroll-behavior-x: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  overflow-x: hidden;
+  overscroll-behavior-x: none;
+}
+
+.aviator-shell {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+.aviator-shell::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    -18deg,
+    rgba(255, 255, 255, 0.02) 0px,
+    rgba(255, 255, 255, 0.02) 12px,
+    rgba(0, 0, 0, 0) 12px,
+    rgba(0, 0, 0, 0) 36px
+  );
+  pointer-events: none;
+  opacity: 0.35;
+}
+
+.aviator-card {
+  background: linear-gradient(180deg, var(--panel-2) 0%, var(--panel) 100%);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.015), 0 16px 30px rgba(0, 0, 0, 0.34);
+}
+
+.aviator-title {
+  font-family: 'Orbitron', 'Rajdhani', sans-serif;
+  letter-spacing: 0.08em;
+}
+
+.aviator-pill {
+  border-radius: 9999px;
+  font-weight: 700;
+  padding: 8px 18px;
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.aviator-pill-primary {
+  background: linear-gradient(180deg, #5f79ff 0%, #4c62d4 100%);
+  color: #eff3ff;
+  box-shadow: 0 0 16px rgba(95, 121, 255, 0.4);
+}
+
+.aviator-pill-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 22px rgba(95, 121, 255, 0.55);
+}
+
+.aviator-pill-outline {
+  background: rgba(25, 33, 48, 0.8);
+  border-color: #405171;
+  color: #c0d0e8;
+}
+
+.aviator-pill-outline:hover {
+  border-color: #6a80ad;
+  color: #e4ecff;
+}

@@ -1,0 +1,42 @@
+name: Deploy Spotybet frontend
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'frontend/**'
+      - '.github/workflows/deploy-frontend.yml'
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions: {}
+
+    steps:
+      - name: Deploy the committed frontend to Vercel production
+        env:
+          VERCEL_TOKEN: ${{ secrets.SPOTYBET_VERCEL_TOKEN }}
+          GITHUB_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          deployment_id=$(curl --fail --silent --show-error \
+            --request POST \
+            --header "Authorization: Bearer $VERCEL_TOKEN" \
+            --header 'Content-Type: application/json' \
+            --data '{"name":"spotybet-hemmes","project":"prj_YeTTrtRkNnkGbhseh9lLWTFjl7vb","target":"production","gitSource":{"type":"github","repoId":"1326839552","ref":"'"$GITHUB_SHA"'"}}' \
+            https://api.vercel.com/v13/deployments | jq -r '.id')
+
+          test -n "$deployment_id"
+          for attempt in {1..60}; do
+            state=$(curl --fail --silent --show-error \
+              --header "Authorization: Bearer $VERCEL_TOKEN" \
+              "https://api.vercel.com/v13/deployments/$deployment_id" | jq -r '.readyState')
+            case "$state" in
+              READY) exit 0 ;;
+              ERROR|CANCELED) exit 1 ;;
+            esac
+            sleep 10
+          done
+
+          exit 1
